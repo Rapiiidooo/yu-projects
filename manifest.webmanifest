@@ -1,7 +1,7 @@
 {
-  "name": "Mycélium · Bittensor vivant",
-  "short_name": "Mycélium",
-  "description": "Le réseau Bittensor comme organisme vivant : métagraphe 3D et forêt des subnets.",
+  "name": "Mycelium · Bittensor Alive",
+  "short_name": "Mycelium",
+  "description": "The Bittensor network as a living organism: a 3D metagraph and a forest of subnets.",
   "start_url": "./",
   "display": "fullscreen",
   "background_color": "#04070d",

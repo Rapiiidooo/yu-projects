@@ -1,48 +1,48 @@
-# Mycélium
+# Mycelium
 
-**Le réseau Bittensor comme organisme vivant.** Deux scènes WebGL sur les vraies données
-des 130 subnets (5 983 mineurs, 1 104 validateurs, liquidité TAO dTAO) :
+**The Bittensor network as a living organism.** Two WebGL scenes built on the real data
+of the 130 subnets (5,983 miners, 1,104 validators, TAO dTAO liquidity):
 
-- **Le métagraphe vivant** : chaque subnet en orbite autour du hub Root, particules
-  d'émission TAO qui convergent, clic sur un nœud = fiche (prix, variations, liquidité,
-  mineurs, sparkline 7 jours).
-- **La forêt marchable** : un arbre par subnet, tronc = liquidité, canopée = mineurs,
-  lucioles = validateurs, racines = alpha staké. ZQSD/WASD ou flèches pour marcher,
-  bouton VR si casque détecté (WebXR).
+- **The living metagraph**: each subnet orbits the Root hub, TAO emission particles
+  converge, click a node = info card (price, changes, liquidity, miners,
+  7-day sparkline).
+- **The walkable forest**: one tree per subnet, trunk = liquidity, canopy = miners,
+  fireflies = validators, roots = staked alpha. WASD/ZQSD or arrow keys to walk,
+  VR button when a headset is detected (WebXR).
 
-Une seule page, zéro dépendance externe, zéro appel réseau : tout est inline
-(Three.js minifié + données), donc ça tourne hors ligne et ça se dépose n'importe où.
+A single page, zero external dependencies, zero network calls: everything is inline
+(minified Three.js + data), so it works offline and can be hosted anywhere.
 
-## Lancer en local
+## Run locally
 
 ```bash
 python3 -m http.server 8000
-# puis http://localhost:8000
+# then http://localhost:8000
 ```
 
-(Un serveur est préférable à un double-clic : certains navigateurs limitent WebGL
-sur `file://`.)
+(A server is preferable to double-clicking the file: some browsers restrict WebGL
+on `file://`.)
 
-## Déployer
+## Deploy
 
-**GitHub Pages (recommandé, automatique)** : pousser sur `main`, le workflow
-`.github/workflows/deploy.yml` publie à chaque push. URL :
-`https://<compte>.github.io/<repo>/`. Sinon, activer
-Settings → Pages → Source: GitHub Actions une seule fois.
+**GitHub Pages (recommended, automatic)**: push to `mycelium-site`, the workflow
+`.github/workflows/deploy.yml` publishes on every push. URL:
+`https://<account>.github.io/<repo>/`. Otherwise, enable
+Settings → Pages → Source: GitHub Actions once.
 
-**Une VM (nginx, 30 secondes)** :
+**A VM (nginx, 30 seconds)**:
 
 ```bash
 scp -r mycelium/ user@vm:/tmp/mycelium
 ssh user@vm "sudo mkdir -p /var/www/mycelium && sudo cp -r /tmp/mycelium/* /var/www/mycelium/ && sudo chown -R www-data: /var/www/mycelium"
 ```
 
-nginx :
+nginx:
 
 ```nginx
 server {
     listen 80;
-    server_name ton-domaine.com;
+    server_name your-domain.com;
     root /var/www/mycelium;
     index index.html;
     gzip on;
@@ -51,23 +51,23 @@ server {
 }
 ```
 
-Puis `sudo certbot --nginx -d ton-domaine.com` pour le HTTPS (requis pour WebXR).
+Then `sudo certbot --nginx -d your-domain.com` for HTTPS (required for WebXR).
 
-**Docker** : `docker build -t mycelium . && docker run -p 8080:80 mycelium`
-(image nginx-alpine, ~10 Mo).
+**Docker**: `docker build -t mycelium . && docker run -p 8080:80 mycelium`
+(nginx-alpine image, ~10 MB).
 
 ## Structure
 
 ```
-index.html      # la page complète (styles, Three.js, scènes, données inline)
-assets/         # logo, favicon, icônes PWA, og-image (générés par gen_assets.py)
-deploy.sh       # déploiement VM en une commande (rsync + nginx + certbot)
-.github/workflows/deploy.yml  # GitHub Pages à chaque push sur main
-Dockerfile      # image nginx-alpine prête à tourner
+index.html      # the full page (styles, Three.js, scenes, inline data)
+assets/         # logo, favicon, PWA icons, og-image
+deploy.sh       # one-command VM deployment (rsync + nginx + certbot)
+.github/workflows/deploy.yml  # GitHub Pages on every push to mycelium-site
+Dockerfile      # ready-to-run nginx-alpine image
 ```
 
-## Données
+## Data
 
-Snapshot du 2026-11-27 : prix, liquidités et pools alpha par subnet (dTAO),
-issus de taostats. Pour rafraîchir, régénérer `window.SUBNETS` depuis
-l'API taostats et réinjecter le premier `<script>` de `index.html`.
+Snapshot from 2026-11-27: price, liquidity and alpha pools per subnet (dTAO),
+from taostats. To refresh, regenerate `window.SUBNETS` from the taostats API
+and re-inject the first `<script>` of `index.html`.

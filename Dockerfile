@@ -1,4 +1,4 @@
-# Mycélium : une page statique, nginx-alpine, ~10 Mo.
+# Mycelium: a static page served by nginx-alpine, ~10 MB.
 FROM nginx:alpine
 COPY index.html /usr/share/nginx/html/index.html
 COPY assets /usr/share/nginx/html/assets
