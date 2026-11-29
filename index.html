@@ -3813,16 +3813,115 @@ void main() {
         <div><b>${(N.validators||0).toLocaleString("en-US")}</b><span>validators</span></div>
       </div>
       <canvas id="spark" width="560" height="92"></canvas>
-      <div class="p-desc">${Q}${_t}${W}</div>`,z.classList.add("open"),Z(N.p7||[])}function Z(I){let N=document.getElementById("spark");if(!N)return;let Q=N.getContext("2d");if(Q.clearRect(0,0,N.width,N.height),!I||I.length<2)return;let _t=Math.min(...I),W=Math.max(...I),K=W-_t||1;Q.strokeStyle=I[I.length-1]>=I[0]?"#3dffa8":"#ff4d6d",Q.lineWidth=2,Q.beginPath(),I.forEach((xt,ht)=>{let wt=ht/(I.length-1)*N.width,U=N.height-8-(xt-_t)/K*(N.height-16);ht?Q.lineTo(wt,U):Q.moveTo(wt,U)}),Q.stroke()}let Y=new nr(s,i.domElement);Y.enableDamping=!0,Y.dampingFactor=.06,Y.maxDistance=520,Y.minDistance=18,Y.maxPolarAngle=Math.PI*.49,Y.target.set(0,14,0),Y.autoRotate=!0,Y.autoRotateSpeed=.35,i.domElement.addEventListener("pointerdown",()=>{Y.autoRotate=!1});let J=e.reduce((I,N)=>({liq:I.liq+(N.liq||0),em:I.em+(N.emission||0),min:I.min+(N.miners||0),val:I.val+(N.validators||0)}),{liq:0,em:0,min:0,val:0});t.statsEl.innerHTML=`<b>${d}</b> subnets \xB7 <b>${ir(J.liq)}</b> TAO de liquidit\xE9 \xB7 <b>${ir(J.em)}</b> TAO \xE9mis / jour \xB7 <b>${J.min.toLocaleString("en-US")}</b> miners \xB7 <b>${J.val.toLocaleString("en-US")}</b> validators`;function rt(I,N,Q){x.forEach((W,K)=>{let xt=W.baseY+Math.sin(N*.8+W.phase)*1.6;W.glow.position.y=xt,W.core.position.y=xt;let ht=K===L;W.glow.scale.setScalar((2.2+W.lr*7)*(1+Math.sin(N*1.6+W.phase)*.05)*(ht?1.25:1)),W.glow.material.opacity=ht?.55:W.baseOp});let _t=I*140;for(;_t>1&&B.length<u;)v(),_t-=1;for(let W=B.length-1;W>=0;W--){let K=B[W];if(K.t+=K.speed*I,K.t>=1){g[K.i*3+1]=-9999;let ht=B.pop();W<B.length&&(g[ht.i*3+1]=-9999,ht.i=W,B[W]=ht);continue}let xt=K.t*K.t*(3-2*K.t);g[K.i*3]=Na(K.fx,mt().x,xt),g[K.i*3+1]=Na(K.fy,mt().y,xt)+Math.sin(K.t*Math.PI)*10,g[K.i*3+2]=Na(K.fz,mt().z,xt),T[K.i*3]=K.col.r,T[K.i*3+1]=K.col.g,T[K.i*3+2]=K.col.b}if(M.attributes.position.needsUpdate=!0,M.attributes.color.needsUpdate=!0,!Q){G.setFromCamera(it,s);let W=G.intersectObjects(x.map(ht=>ht.core),!1);L=W.length?x.findIndex(ht=>ht.core===W[0].object):-1,i.domElement.style.cursor=L>=0?"pointer":"default";let K=innerWidth,xt=innerHeight;x.forEach((ht,wt)=>{let U=b[wt];if(F.copy(ht.glow.position),F.y+=3.5+ht.lr*2,F.project(s),F.z>1){U.style.display="none";return}U.style.transform=`translate(${(F.x*.5+.5)*K}px, ${(-F.y*.5+.5)*xt}px)`;let Gt=s.position.distanceTo(ht.glow.position);U.style.opacity=Ua(1.6-Gt/380,.15,.95),U.style.display=Gt<420?"block":"none"}),Y.update()}}let mt=()=>x[0].pos;return{scene:n,camera:s,update:rt,resize(I,N){s.aspect=I/N,s.updateProjectionMatrix()},pointer(I,N,Q){it.x=I/innerWidth*2-1,it.y=-(N/innerHeight)*2+1,Q==="down"&&L>=0&&$(L)},statsHTML:t.statsEl.innerHTML}}var Oa=i=>i>=1e6?(i/1e6).toFixed(2)+"M":i>=1e3?(i/1e3).toFixed(1)+"k":(i||0).toFixed(0),Hn=(i,t,e)=>Math.max(t,Math.min(e,i)),Ji=i=>String(i).replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]),Ki={up:4063144,down:16731501,gold:16765286,cyan:6220500,ember:16757575,dim:2377054,white:15267071};function Qc(i,t){let e=window.SUBNETS||[],n=new _i;n.background=new Rt(330258),n.fog=new gi(330258,.016);let s=new pe(62,1,.1,1200);s.position.set(0,2,150),n.add(new Ei(9418984,791568,.75));let r=new Js(12573183,.6);r.position.set(-80,160,60),n.add(r);let o=new se(new Mi(600,64),new Si({color:660496,roughness:1}));o.rotation.x=-Math.PI/2,n.add(o);let a=new wi(1200,120,1123868,662034);a.material.transparent=!0,a.material.opacity=.25,n.add(a);let c=Math.max(...e.map(W=>W.liq||0),1),l=Math.max(...e.map(W=>W.miners||0),1),h=Math.max(...e.map(W=>W.alphaStaked||0),1),d=W=>Math.pow(Hn((W||0)/c,0,1),.42),f=W=>Math.pow(Hn((W||0)/l,0,1),.45),m=W=>Math.pow(Hn((W||0)/h,0,1),.5),_=e.length,x=[],p=new qi(1,1.35,1,7),u=new Zs(1,0),M=new On(.09,8,6);e.forEach((W,K)=>{let xt=K*2.39996,ht=W.id===0?0:14+Math.sqrt(K)*9.5,wt=Math.cos(xt)*ht,U=Math.sin(xt)*ht,Gt=d(W.liq),vt=6+Gt*46,St=new Rt(W.chg1w>=0?Ki.up:Ki.down);W.id===0&&St.set(Ki.gold);let gt=new Rt(Ki.dim).lerp(St,.35+Gt*.65),qt=new se(p,new Si({color:gt,roughness:.9}));qt.position.set(wt,vt/2,U),qt.scale.set(.35+Gt*1.5,vt,.35+Gt*1.5);let It=new sn,E=3+Math.round(f(W.miners)*4),y=new Si({color:St,roughness:.8,transparent:!0,opacity:.88});for(let ot=0;ot<E;ot++){let pt=new se(u,y);pt.position.set((Math.random()-.5)*2.2,vt+Math.random()*3.2,(Math.random()-.5)*2.2),pt.scale.setScalar(1.1+f(W.miners)*3.4+Math.random()*.8),pt.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3),It.add(pt)}let k=new sn,st=Hn(Math.round(Math.sqrt(W.validators||0)*1.4),2,14),tt=new Ve({color:Ki.cyan});for(let ot=0;ot<st;ot++){let pt=new se(M,tt);pt.userData={a:Math.random()*Math.PI*2,rr:2.5+Math.random()*3.5,sp:.4+Math.random()*.7,yy:vt+1+Math.random()*4,ph:Math.random()*6},k.add(pt)}let et=1+m(W.alphaStaked)*4,Mt=new Ve({color:928317});for(let ot=0;ot<6;ot++){let pt=ot/6*Math.PI*2+xt,At=new se(new Ys(.35,et,5),Mt);At.position.set(wt+Math.cos(pt)*et*.7,et*.18,U+Math.sin(pt)*et*.7),At.rotation.z=Math.cos(pt)*.9,At.rotation.x=-Math.sin(pt)*.9,n.add(At)}n.add(qt,It,k),x.push({s:W,x:wt,z:U,h:vt,trunk:qt,canopy:It,flies:k,lr:Gt,col:St})});let g=700,T=new ae,C=new Float32Array(g*3);for(let W=0;W<g;W++)C[W*3]=(Math.random()-.5)*380,C[W*3+1]=Math.random()*40+1,C[W*3+2]=(Math.random()-.5)*380;T.setAttribute("position",new me(C,3));let A=new vi(T,new Nn({color:10475712,size:.28,transparent:!0,opacity:.55,depthWrite:!1}));n.add(A);let w={},B=W=>{w[W.code]=!0},v=W=>{w[W.code]=!1};addEventListener("keydown",B),addEventListener("keyup",v);let b=Math.PI,F=-.05,G={down:!1,lx:0,ly:0},it=i.domElement;function L(W){G.down=!0,G.lx=W.clientX,G.ly=W.clientY}function z(W){G.down&&(b-=(W.clientX-G.lx)*.004,F-=(W.clientY-G.ly)*.004,F=Hn(F,-1.2,1.2),G.lx=W.clientX,G.ly=W.clientY)}function q(){G.down=!1}it.addEventListener("pointerdown",L),addEventListener("pointermove",z),addEventListener("pointerup",q);let $=new Ti;$.far=90;let Z=-1,Y=t.panel,J=t.panelBody;function rt(W){let K=e[W],xt=K.desc?Ji(K.desc):"<i>Pas de description enregistr\xE9e pour ce subnet.</i>",ht=K.github?` <a href="${Ji(K.github)}" target="_blank" rel="noopener">GitHub \u2197</a>`:"",wt=K.url?` \xB7 <a href="${Ji(K.url)}" target="_blank" rel="noopener">site \u2197</a>`:"";J.innerHTML=`
-      <div class="p-head"><span class="sym">${Ji(K.sym||"\u03B1")}</span>
-        <span class="pname">${Ji(K.name)} <span class="pnet">#${K.id}</span></span></div>
-      <div class="p-grid">
-        <div><b>${Oa(K.liq||0)}</b><span>liquidity \xB7 trunk</span></div>
-        <div><b>${(K.miners||0).toLocaleString("en-US")}</b><span>miners \xB7 canopy</span></div>
-        <div><b>${(K.validators||0).toLocaleString("en-US")}</b><span>validators \xB7 fireflies</span></div>
-        <div><b>${Oa(K.alphaStaked||0)}</b><span>staked alpha \xB7 roots</span></div>
-      </div>
-      <div class="p-desc">${xt}${ht}${wt}</div>`,Y.classList.add("open")}let mt=e.reduce((W,K)=>({st:W.st+(K.alphaStaked||0),min:W.min+(K.miners||0)}),{st:0,min:0});t.statsEl.innerHTML=`<b>${_}</b> trees \xB7 <b>${Oa(mt.st)}</b> TAO staked in the roots \xB7 <b>${mt.min.toLocaleString("en-US")}</b> miners in the canopies \xB7 WASD to walk, drag to look, click a tree`;let I=new D,N=new D,Q=new D;function _t(W,K,xt){let ht=(w.ShiftLeft||w.ShiftRight?22:11)*W;s.getWorldDirection(Q),I.set(Q.x,0,Q.z).normalize(),N.set(I.z,0,-I.x);let wt=0,U=0;(w.KeyW||w.KeyZ||w.ArrowUp)&&(U+=1),(w.KeyS||w.ArrowDown)&&(U-=1),(w.KeyA||w.KeyQ||w.ArrowLeft)&&(wt-=1),(w.KeyD||w.ArrowRight)&&(wt+=1),s.position.addScaledVector(I,U*ht),s.position.addScaledVector(N,wt*ht);let Gt=560;if(s.position.x=Hn(s.position.x,-Gt,Gt),s.position.z=Hn(s.position.z,-Gt,Gt),s.position.y=2,s.rotation.set(0,0,0),s.rotateY(b),s.rotateX(F),x.forEach(vt=>{vt.canopy.children.forEach((St,gt)=>{St.position.y=vt.h+1.2+Math.sin(K*.7+vt.x*.3+gt)*.5}),vt.flies.children.forEach(St=>{let gt=St.userData;gt.a+=gt.sp*W,St.position.set(Math.cos(gt.a)*gt.rr,gt.yy+Math.sin(K*1.3+gt.ph)*.6,Math.sin(gt.a)*gt.rr)})}),A.rotation.y=K*.008,!xt){$.setFromCamera({x:0,y:0},s);let vt=x.map(qt=>qt.trunk),St=$.intersectObjects(vt,!1),gt=St.length?vt.indexOf(St[0].object):-1;gt!==Z&&(Z=gt,it.style.cursor=Z>=0?"pointer":"grab")}}return{scene:n,camera:s,update:_t,resize(W,K){s.aspect=W/K,s.updateProjectionMatrix()},pointer(W,K,xt){xt==="down"&&Z>=0&&rt(Z)},dispose(){removeEventListener("keydown",B),removeEventListener("keyup",v),removeEventListener("pointermove",z),removeEventListener("pointerup",q)}}}var Ba=document.getElementById("c"),We=new Xi({canvas:Ba,antialias:!0,powerPreference:"high-performance"});We.setPixelRatio(Math.min(devicePixelRatio,2));We.xr.enabled=!0;var Fa={labelLayer:document.getElementById("labels"),panel:document.getElementById("panel"),panelBody:document.getElementById("panel-body"),statsEl:document.getElementById("stats")},ji={metagraph:jc(We,Fa),forest:Qc(We,Fa)},Vn=ji.metagraph,el=document.getElementById("btn-meta"),nl=document.getElementById("btn-forest"),Am=document.getElementById("hint");function sr(i){Vn=ji[i],el.classList.toggle("on",i==="metagraph"),nl.classList.toggle("on",i==="forest"),document.getElementById("title").textContent=i==="metagraph"?"Bittensor \xB7 the living metagraph":"Bittensor \xB7 the subnet forest",Am.textContent=i==="metagraph"?"drag to orbit \xB7 scroll to zoom \xB7 click a node":"WASD to walk \xB7 drag to look \xB7 click a tree",document.body.classList.toggle("walk",i==="forest")}el.addEventListener("click",()=>sr("metagraph"));nl.addEventListener("click",()=>sr("forest"));document.getElementById("close").addEventListener("click",()=>{Fa.panel.classList.remove("open")});sr("metagraph");function il(){let i=innerWidth,t=innerHeight;We.setSize(i,t),Object.values(ji).forEach(e=>e.resize(i,t))}addEventListener("resize",il);il();Ba.addEventListener("pointermove",i=>Vn.pointer&&Vn.pointer(i.clientX,i.clientY,"move"));Ba.addEventListener("pointerdown",i=>Vn.pointer(i.clientX,i.clientY,"down"));var sl=document.getElementById("vrbtn");navigator.xr&&navigator.xr.isSessionSupported("immersive-vr").then(i=>{i&&(sl.style.display="block")}).catch(()=>{});sl.addEventListener("click",async()=>{try{let i=await navigator.xr.requestSession("immersive-vr",{optionalFeatures:["local-floor"]});We.xr.setSession(i),sr("forest")}catch{}});var tl=new Ks;We.setAnimationLoop(()=>{let i=Math.min(tl.getDelta(),.05),t=tl.elapsedTime;We.xr.isPresenting?(ji.forest.update(i,t,!0),We.render(ji.forest.scene,We.xr.getCamera())):(Vn.update(i,t,!1),We.render(Vn.scene,Vn.camera))});})();
+      <div class="p-desc">${Q}${_t}${W}</div>`,z.classList.add("open"),Z(N.p7||[])}function Z(I){let N=document.getElementById("spark");if(!N)return;let Q=N.getContext("2d");if(Q.clearRect(0,0,N.width,N.height),!I||I.length<2)return;let _t=Math.min(...I),W=Math.max(...I),K=W-_t||1;Q.strokeStyle=I[I.length-1]>=I[0]?"#3dffa8":"#ff4d6d",Q.lineWidth=2,Q.beginPath(),I.forEach((xt,ht)=>{let wt=ht/(I.length-1)*N.width,U=N.height-8-(xt-_t)/K*(N.height-16);ht?Q.lineTo(wt,U):Q.moveTo(wt,U)}),Q.stroke()}let Y=new nr(s,i.domElement);Y.enableDamping=!0,Y.dampingFactor=.06,Y.maxDistance=520,Y.minDistance=18,Y.maxPolarAngle=Math.PI*.49,Y.target.set(0,14,0),Y.autoRotate=!0,Y.autoRotateSpeed=.35,i.domElement.addEventListener("pointerdown",()=>{Y.autoRotate=!1});let J=e.reduce((I,N)=>({liq:I.liq+(N.liq||0),em:I.em+(N.emission||0),min:I.min+(N.miners||0),val:I.val+(N.validators||0)}),{liq:0,em:0,min:0,val:0});t.statsEl.innerHTML=`<b>${d}</b> subnets \xB7 <b>${ir(J.liq)}</b> TAO de liquidit\xE9 \xB7 <b>${ir(J.em)}</b> TAO \xE9mis / jour \xB7 <b>${J.min.toLocaleString("en-US")}</b> miners \xB7 <b>${J.val.toLocaleString("en-US")}</b> validators`;function rt(I,N,Q){x.forEach((W,K)=>{let xt=W.baseY+Math.sin(N*.8+W.phase)*1.6;W.glow.position.y=xt,W.core.position.y=xt;let ht=K===L;W.glow.scale.setScalar((2.2+W.lr*7)*(1+Math.sin(N*1.6+W.phase)*.05)*(ht?1.25:1)),W.glow.material.opacity=ht?.55:W.baseOp});let _t=I*140;for(;_t>1&&B.length<u;)v(),_t-=1;for(let W=B.length-1;W>=0;W--){let K=B[W];if(K.t+=K.speed*I,K.t>=1){g[K.i*3+1]=-9999;let ht=B.pop();W<B.length&&(g[ht.i*3+1]=-9999,ht.i=W,B[W]=ht);continue}let xt=K.t*K.t*(3-2*K.t);g[K.i*3]=Na(K.fx,mt().x,xt),g[K.i*3+1]=Na(K.fy,mt().y,xt)+Math.sin(K.t*Math.PI)*10,g[K.i*3+2]=Na(K.fz,mt().z,xt),T[K.i*3]=K.col.r,T[K.i*3+1]=K.col.g,T[K.i*3+2]=K.col.b}if(M.attributes.position.needsUpdate=!0,M.attributes.color.needsUpdate=!0,!Q){G.setFromCamera(it,s);let W=G.intersectObjects(x.map(ht=>ht.core),!1);L=W.length?x.findIndex(ht=>ht.core===W[0].object):-1,i.domElement.style.cursor=L>=0?"pointer":"default";let K=innerWidth,xt=innerHeight;x.forEach((ht,wt)=>{let U=b[wt];if(F.copy(ht.glow.position),F.y+=3.5+ht.lr*2,F.project(s),F.z>1){U.style.display="none";return}U.style.transform=`translate(${(F.x*.5+.5)*K}px, ${(-F.y*.5+.5)*xt}px)`;let Gt=s.position.distanceTo(ht.glow.position);U.style.opacity=Ua(1.6-Gt/380,.15,.95),U.style.display=Gt<420?"block":"none"}),Y.update()}}let mt=()=>x[0].pos;return{scene:n,camera:s,update:rt,resize(I,N){s.aspect=I/N,s.updateProjectionMatrix()},pointer(I,N,Q){it.x=I/innerWidth*2-1,it.y=-(N/innerHeight)*2+1,Q==="down"&&L>=0&&$(L)},statsHTML:t.statsEl.innerHTML}}var Oa=i=>i>=1e6?(i/1e6).toFixed(2)+"M":i>=1e3?(i/1e3).toFixed(1)+"k":(i||0).toFixed(0),Hn=(i,t,e)=>Math.max(t,Math.min(e,i)),Ji=i=>String(i).replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]),Ki={up:4063144,down:16731501,gold:16765286,cyan:6220500,ember:16757575,dim:2377054,white:15267071};function Qc(i,t){
+let e=window.SUBNETS||[],n=new _i;
+n.background=new Rt(10733544),n.fog=new gi(10733544,.003);
+let s=new pe(62,1,.1,1200);
+s.position.set(0,2.2,135);
+n.add(new Ei(13295602,5662794,.95));
+let r=new Js(16773584,2.6);
+r.position.set(140,230,90),r.castShadow=!0,r.shadow.mapSize.set(2048,2048),
+r.shadow.camera.left=-170,r.shadow.camera.right=170,r.shadow.camera.top=170,r.shadow.camera.bottom=-170,
+r.shadow.camera.far=650,r.shadow.camera.updateProjectionMatrix(),r.shadow.bias=-4e-4,n.add(r);
+let r2=new Js(13493503,.35);
+r2.position.set(-140,80,140),n.add(r2);
+let o=new se(new Mi(600,64),new Si({color:5137984,roughness:1}));
+o.rotation.x=-Math.PI/2,o.receiveShadow=!0,n.add(o);
+let a=new wi(1200,120,1123868,662034);
+a.material.transparent=!0,a.material.opacity=.18,n.add(a);
+let cl=new sn;
+for(let ci=0;ci<6;ci++){
+let ca=ci/6*Math.PI*2+.4,cr=180+Math.random()*260,
+cm=new se(new On(30,12,10),new Ve({color:16054783,transparent:!0,opacity:.85,fog:!1}));
+cm.position.set(Math.cos(ca)*cr,170+Math.random()*90,Math.sin(ca)*cr-200),
+cm.scale.set(2.6+Math.random()*1.6,1,1.4),cl.add(cm)}
+n.add(cl);
+
+let c=Math.max(...e.map(W=>W.liq||0),1),l=Math.max(...e.map(W=>W.miners||0),1),h=Math.max(...e.map(W=>W.alphaStaked||0),1),
+d=W=>Math.pow(Hn((W||0)/c,0,1),.42),f=W=>Math.pow(Hn((W||0)/l,0,1),.45),m=W=>Math.pow(Hn((W||0)/h,0,1),.5),
+_=e.length,x=[],p=new qi(.55,1,1,7),u=new Ys(1,1,7),M=new On(.14,8,6),ug=new Ys(1,1,5);
+e.forEach((W,K)=>{
+let xt=K*2.39996,ht=W.id===0?0:14+Math.sqrt(K)*9.5,wt=Math.cos(xt)*ht,U=Math.sin(xt)*ht,Gt=d(W.liq),vt=6+Gt*46,
+St=new Rt(W.chg1w>=0?Ki.up:Ki.down);
+W.id===0&&St.set(Ki.gold);
+let tw=.5+Gt*1.15,gt=new Rt(7228976).lerp(St,.05+Gt*.1),qt=new se(p,new Si({color:gt,roughness:.95}));
+qt.position.set(wt,vt/2,U),qt.scale.set(tw,vt,tw),qt.castShadow=!0,qt.userData.tree=K;
+let It=new sn,E=3+Math.round(f(W.miners)*3),
+y=new Si({color:new Rt(3107638).lerp(St,.12+Gt*.28),roughness:.95,flatShading:!0}),
+R0=2.1+Gt*4.2,span=vt*.86,step=span/E,y0=vt*.14;
+for(let ot=0;ot<E;ot++){
+let q=(ot+.5)/E,tr=R0*(1-.78*q)+.45,th=step*1.9,cy=y0+step*(ot+.5),
+pt=new se(u,y);
+pt.position.set(wt+(Math.random()-.5)*.8,cy,U+(Math.random()-.5)*.8),
+pt.scale.set(tr,th,tr*(.85+Math.random()*.3)),
+pt.rotation.y=Math.random()*6,pt.rotation.z=pt.userData.bz=(Math.random()-.5)*.06,
+pt.castShadow=!0,pt.userData.tree=K,It.add(pt)}
+let k=new sn,st=Hn(Math.round(Math.sqrt(W.validators||0)*1.4),2,14),tt=new Ve({color:Ki.cyan});
+for(let ot=0;ot<st;ot++){
+let pt=new se(M,tt);
+pt.userData={a:Math.random()*Math.PI*2,rr:2.5+Math.random()*3.5,sp:.4+Math.random()*.7,yy:vt*.5+Math.random()*vt*.55,ph:Math.random()*6},k.add(pt)}
+let rc=4+Math.round(m(W.alphaStaked)*8),rs=.3+m(W.alphaStaked)*1.1,Mt=new Ve({color:4874044});
+for(let ot=0;ot<rc;ot++){
+let pt=ot/rc*Math.PI*2+xt,At=new se(ug,Mt);
+At.position.set(wt+Math.cos(pt)*rs*1.15,rs*.32,U+Math.sin(pt)*rs*1.15),
+At.scale.set(rs*.5,rs*1.7,rs*.5),At.rotation.z=Math.cos(pt)*.7,At.rotation.x=-Math.sin(pt)*.7,n.add(At)}
+n.add(qt,It,k),x.push({s:W,x:wt,z:U,h:vt,trunk:qt,canopy:It,flies:k,lr:Gt,col:St})});
+let hitList=[];
+x.forEach(W=>{hitList.push(W.trunk,...W.canopy.children)});
+let ugN=320,ugM=new Si({color:5601856,roughness:1,flatShading:!0});
+for(let W=0;W<ugN;W++){
+let K=Math.random()*Math.PI*2,ht=10+Math.random()*320,wt=Math.cos(K)*ht,U=Math.sin(K)*ht,
+E=.35+Math.random()*1.3,y=.7+Math.random()*2.2,pt=new se(ug,ugM);
+pt.position.set(wt,y*.42,U),pt.scale.set(E,y,E*(0.8+Math.random()*.4)),
+pt.rotation.y=Math.random()*6,pt.rotation.z=(Math.random()-.5)*.14,n.add(pt)}
+let g=700,T=new ae,C=new Float32Array(g*3);
+for(let W=0;W<g;W++)C[W*3]=(Math.random()-.5)*840,C[W*3+1]=30+Math.random()*190,C[W*3+2]=(Math.random()-.5)*840;
+T.setAttribute("position",new me(C,3));
+let A=new vi(T,new Nn({color:12572927,size:.55,transparent:!0,opacity:.4,depthWrite:!1}));
+n.add(A);
+let w={},B=W=>{w[W.code]=!0},v=W=>{w[W.code]=!1};
+addEventListener("keydown",B),addEventListener("keyup",v);
+let b=0,F=-.06,G={down:!1,lx:0,ly:0},it=i.domElement;
+function L(W){G.down=!0,G.lx=W.clientX,G.ly=W.clientY}
+function z(W){G.down&&(b-=(W.clientX-G.lx)*.004,F-=(W.clientY-G.ly)*.004,F=Hn(F,-1.2,1.2),G.lx=W.clientX,G.ly=W.clientY)}
+function q(){G.down=!1}
+it.addEventListener("pointerdown",L),addEventListener("pointermove",z),addEventListener("pointerup",q);
+let $=new Ti;$.far=90;
+let Z=-1,Y=t.panel,J=t.panelBody;
+function rt(W){
+let K=e[W],xt=K.desc?Ji(K.desc):"<i>No description registered for this subnet.</i>",
+ht=K.github?` <a href="${Ji(K.github)}" target="_blank" rel="noopener">GitHub \u2197</a>`:"",
+wt=K.url?` \xB7 <a href="${Ji(K.url)}" target="_blank" rel="noopener">site \u2197</a>`:"";
+J.innerHTML=`
+<div class="p-head"><span class="sym">${Ji(K.sym||"\u03B1")}</span>
+<span class="pname">${Ji(K.name)} <span class="pnet">#${K.id}</span></span></div>
+<div class="p-grid">
+<div><b>${Oa(K.liq||0)}</b><span>liquidity \xB7 trunk</span></div>
+<div><b>${(K.miners||0).toLocaleString("en-US")}</b><span>miners \xB7 canopy</span></div>
+<div><b>${(K.validators||0).toLocaleString("en-US")}</b><span>validators \xB7 fireflies</span></div>
+<div><b>${Oa(K.alphaStaked||0)}</b><span>staked alpha \xB7 roots</span></div>
+</div>
+<div class="p-desc">${xt}${ht}${wt}</div>`,Y.classList.add("open")}
+let mt=e.reduce((W,K)=>({st:W.st+(K.alphaStaked||0),min:W.min+(K.miners||0)}),{st:0,min:0});
+t.statsEl.innerHTML=`<b>${_}</b> trees \xB7 <b>${Oa(mt.st)}</b> TAO staked in the roots \xB7 <b>${mt.min.toLocaleString("en-US")}</b> miners in the canopies \xB7 WASD to walk, drag to look, click a tree`;
+let I=new D,N=new D,Q=new D;
+function _t(W,K){
+let ht=(w.ShiftLeft||w.ShiftRight?22:11)*W;
+s.getWorldDirection(Q),I.set(Q.x,0,Q.z).normalize(),N.set(I.z,0,-I.x);
+let wt=0,U=0;
+(w.KeyW||w.KeyZ||w.ArrowUp)&&(U+=1),(w.KeyS||w.ArrowDown)&&(U-=1),(w.KeyA||w.KeyQ||w.ArrowLeft)&&(wt-=1),(w.KeyD||w.ArrowRight)&&(wt+=1),
+s.position.addScaledVector(I,U*ht),s.position.addScaledVector(N,wt*ht);
+let Gt=560;
+s.position.x=Hn(s.position.x,-Gt,Gt),s.position.z=Hn(s.position.z,-Gt,Gt),s.position.y=2.2,
+s.rotation.set(0,0,0),s.rotateY(b),s.rotateX(F),
+x.forEach(vt=>{
+vt.canopy.children.forEach((St,gt)=>{St.rotation.z=St.userData.bz+Math.sin(K*.8+vt.x*.25+gt)*.035}),
+vt.flies.children.forEach(St=>{let gt=St.userData;gt.a+=gt.sp*W,St.position.set(Math.cos(gt.a)*gt.rr,gt.yy+Math.sin(K*1.3+gt.ph)*.6,Math.sin(gt.a)*gt.rr)})}),
+A.rotation.y=K*.008,
+$.setFromCamera({x:0,y:0},s);
+let vt2=$.intersectObjects(hitList,!1),St2=vt2.length?vt2[0].object.userData.tree:-1;
+St2!==Z&&(Z=St2,it.style.cursor=Z>=0?"pointer":"grab")}
+return{scene:n,camera:s,update:_t,resize(W,K){s.aspect=W/K,s.updateProjectionMatrix()},pointer(W,K,xt){xt==="down"&&Z>=0&&rt(Z)},dispose(){removeEventListener("keydown",B),removeEventListener("keyup",v),removeEventListener("pointermove",z),removeEventListener("pointerup",q)}}}var Ba=document.getElementById("c"),We=new Xi({canvas:Ba,antialias:!0,powerPreference:"high-performance"});We.setPixelRatio(Math.min(devicePixelRatio,2));We.xr.enabled=!0;We.shadowMap.enabled=!0;var Fa={labelLayer:document.getElementById("labels"),panel:document.getElementById("panel"),panelBody:document.getElementById("panel-body"),statsEl:document.getElementById("stats")},ji={metagraph:jc(We,Fa),forest:Qc(We,Fa)},Vn=ji.metagraph,el=document.getElementById("btn-meta"),nl=document.getElementById("btn-forest"),Am=document.getElementById("hint");function sr(i){Vn=ji[i],el.classList.toggle("on",i==="metagraph"),nl.classList.toggle("on",i==="forest"),document.getElementById("title").textContent=i==="metagraph"?"Bittensor \xB7 the living metagraph":"Bittensor \xB7 the subnet forest",Am.textContent=i==="metagraph"?"drag to orbit \xB7 scroll to zoom \xB7 click a node":"WASD to walk \xB7 drag to look \xB7 click a tree",document.body.classList.toggle("walk",i==="forest")}el.addEventListener("click",()=>sr("metagraph"));nl.addEventListener("click",()=>sr("forest"));document.getElementById("close").addEventListener("click",()=>{Fa.panel.classList.remove("open")});sr("metagraph");function il(){let i=innerWidth,t=innerHeight;We.setSize(i,t),Object.values(ji).forEach(e=>e.resize(i,t))}addEventListener("resize",il);il();Ba.addEventListener("pointermove",i=>Vn.pointer&&Vn.pointer(i.clientX,i.clientY,"move"));Ba.addEventListener("pointerdown",i=>Vn.pointer(i.clientX,i.clientY,"down"));var sl=document.getElementById("vrbtn");navigator.xr&&navigator.xr.isSessionSupported("immersive-vr").then(i=>{i&&(sl.style.display="block")}).catch(()=>{});sl.addEventListener("click",async()=>{try{let i=await navigator.xr.requestSession("immersive-vr",{optionalFeatures:["local-floor"]});We.xr.setSession(i),sr("forest")}catch{}});var tl=new Ks;We.setAnimationLoop(()=>{let i=Math.min(tl.getDelta(),.05),t=tl.elapsedTime;We.xr.isPresenting?(ji.forest.update(i,t,!0),We.render(ji.forest.scene,We.xr.getCamera())):(Vn.update(i,t,!1),We.render(Vn.scene,Vn.camera))});})();
 /**
  * @license
  * Copyright 2010-2023 Three.js Authors
