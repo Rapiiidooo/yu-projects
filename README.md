@@ -1,11 +1,8 @@
 # Mycelium
 
-**The Bittensor network as a living organism.** Two WebGL scenes built on the real data
+**The Bittensor subnet forest.** A single WebGL scene built on the real data
 of the 130 subnets (5,983 miners, 1,104 validators, TAO dTAO liquidity):
 
-- **The living metagraph**: each subnet orbits the Root hub, TAO emission particles
-  converge, click a node = info card (price, changes, liquidity, miners,
-  7-day sparkline).
 - **The walkable forest**: one tree per subnet, trunk = liquidity, canopy = miners,
   fireflies = validators, roots = staked alpha. WASD/ZQSD or arrow keys to walk,
   VR button when a headset is detected (WebXR).
